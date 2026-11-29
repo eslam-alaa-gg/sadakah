@@ -107,9 +107,10 @@ Deno.serve(async (req) => {
     }
 
     // ---- الحقول ----
-    const name = cleanText(form.get('name')).slice(0, MAX_NAME);
+    const name = cleanText(form.get('name'));
     const kind = String(form.get('kind') || '');
-    const body = cleanText(form.get('body')).slice(0, MAX_BODY);
+    const body = cleanText(form.get('body'));
+    if (name.length > MAX_NAME) return json({ ok: false, message: 'الاسم أطول من الحد المسموح.' }, 400);
     if (!KINDS.has(kind)) return json({ ok: false, message: 'نوع المشاركة غير صالح.' }, 400);
     if (NEEDS_BODY.has(kind) && !body) return json({ ok: false, message: 'نص المشاركة مطلوب لهذا النوع.' }, 400);
     if (body.length > MAX_BODY) return json({ ok: false, message: 'النص أطول من الحد المسموح.' }, 400);
